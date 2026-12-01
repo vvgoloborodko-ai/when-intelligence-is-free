@@ -46,21 +46,24 @@ for(const route of ['', 'invest/']){
   assert.ok(positions.every((p,i)=>p>=0&&(!i||p>positions[i-1])),'proof precedes reviews and the single subscription');
   assert.ok(html.indexOf('Who gets rich when intelligence is free?')>html.indexOf('id="reviews"'));
   assert.match(html,/September 2026/);
+  assert.match(html,/Latest · November 2026<\/p><div><h3><a href="https:\/\/read.whenintelligenceisfree.com\/p\/2611"[^>]*>The chipmaker co-signed the lease<\/a>/);
   assert.ok(!/<h3>[^<]*↗/.test(html));
   assert.match(html,/<th colspan="3" scope="rowgroup">Recent periods<\/th>/);
   assert.match(html,/aria-describedby="cumulative-description"/);
   assert.match(html,/aria-describedby="monthly-description"/);
   assert.match(html,/Strategy · gross of fees/);
   assert.equal((html.match(/class="allocation-track"/g)||[]).length,6);
+  assert.match(html,/Reserve: 44\.3%[^>]*><span style="width:88\.6%"/);
+  assert.match(html,/Scale 0–50%/);
   const desktop=html.match(/<svg[^>]*class="v7-chart-desktop"[\s\S]*?<\/svg>/)[0];
   assert.deepEqual([...desktop.matchAll(/points="([^"]+)"/g)].map(x=>x[1]),points,'financial chart points unchanged');
-  assert.match(html,/31 Oct 2026/);
+  assert.match(html,/30 Nov 2026/);
   assert.match(html,/data-performance-view-target="monthly"/);
   assert.match(html,/monthly-return-chart/);
   assert.match(html,/monthly-history-table/);
   const monthlyDesktop=html.match(/<div class="chart publication-chart monthly-return-chart"[\s\S]*?<\/svg>/)[0].match(/<svg[\s\S]*?<\/svg>/)[0].replace(' class="v7-chart-desktop"','').replace(' aria-describedby="monthly-description"','');
   assert.equal(monthlyDesktop,chartAxisLabels(baselineMonthly),'monthly bars and values unchanged; axis labels standardised');
-  assert.match(html,/<th scope="row">Last month<\/th><td>−2.3%<\/td><td>−6.7%<\/td>/);
+  assert.match(html,/<th scope="row">Last month<\/th><td>−1.3%<\/td><td>−4.6%<\/td>/);
  }else{
   assert.equal((html.match(/<details class="seat" open>/g)||[]).length,1);
   assert.match(html,/assets\/portrait.jpeg/);

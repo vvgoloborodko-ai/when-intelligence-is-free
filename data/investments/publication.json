@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-02T12:04:03Z",
+  "generated_at": "2026-12-01T09:15:56Z",
   "conventions": {
     "inception_date": "2025-01-01",
     "return_currency": "USD",
@@ -172,6 +172,13 @@
       "revision": 1,
       "strategy_return_pct": "-2.282874",
       "benchmark_return_pct": "-6.654883"
+    },
+    {
+      "period": "2026-11",
+      "as_of_date": "2026-11-30",
+      "revision": 1,
+      "strategy_return_pct": "-1.289428",
+      "benchmark_return_pct": "-4.648325"
     }
   ],
   "releases": [
@@ -775,6 +782,140 @@
           {
             "sleeve_id": "reserve-optionality",
             "effect_pp": "2.991025"
+          }
+        ]
+      }
+    },
+    {
+      "period": "2026-11",
+      "revision": 1,
+      "composition": [
+        {
+          "sleeve_id": "physical-scarcity",
+          "weight_pct_nav": "13.259002"
+        },
+        {
+          "sleeve_id": "compute-platforms",
+          "weight_pct_nav": "9.576860"
+        },
+        {
+          "sleeve_id": "survivors-tolls-second-wave",
+          "weight_pct_nav": "9.914761"
+        },
+        {
+          "sleeve_id": "moonshots",
+          "weight_pct_nav": "1.625314"
+        },
+        {
+          "sleeve_id": "macro-scenario-bets",
+          "weight_pct_nav": "21.267391"
+        },
+        {
+          "sleeve_id": "reserve-optionality",
+          "weight_pct_nav": "44.356673"
+        }
+      ],
+      "holdings": [
+        {
+          "name": "Kinder Morgan Inc",
+          "ticker": "KMI",
+          "sleeve_id": "physical-scarcity",
+          "weight_pct_nav": "3.050326"
+        },
+        {
+          "name": "Talen Energy",
+          "ticker": "TLN",
+          "sleeve_id": "physical-scarcity",
+          "weight_pct_nav": "2.557466"
+        },
+        {
+          "name": "Alphabet Inc Class A",
+          "ticker": "GOOGL",
+          "sleeve_id": "compute-platforms",
+          "weight_pct_nav": "5.630608"
+        },
+        {
+          "name": "Tesla Inc",
+          "ticker": "TSLA",
+          "sleeve_id": "compute-platforms",
+          "weight_pct_nav": "3.946252"
+        },
+        {
+          "name": "RELX PLC Sponsored ADR",
+          "ticker": "RELX",
+          "sleeve_id": "survivors-tolls-second-wave",
+          "weight_pct_nav": "2.290892"
+        },
+        {
+          "name": "SailPoint Inc",
+          "ticker": "SAIL",
+          "sleeve_id": "survivors-tolls-second-wave",
+          "weight_pct_nav": "3.648945"
+        },
+        {
+          "name": "Zscaler Inc",
+          "ticker": "ZS",
+          "sleeve_id": "survivors-tolls-second-wave",
+          "weight_pct_nav": "3.974924"
+        },
+        {
+          "name": "Recursion Pharmaceuticals",
+          "ticker": "RXRX",
+          "sleeve_id": "moonshots",
+          "weight_pct_nav": "1.043864"
+        },
+        {
+          "name": "Serve Robotics",
+          "ticker": "SERV",
+          "sleeve_id": "moonshots",
+          "weight_pct_nav": "0.581450"
+        },
+        {
+          "name": "Strategy Inc",
+          "ticker": "MSTR",
+          "sleeve_id": "macro-scenario-bets",
+          "weight_pct_nav": "10.622726"
+        },
+        {
+          "name": "Sprott Physical Silver Trust",
+          "ticker": "PSLV",
+          "sleeve_id": "macro-scenario-bets",
+          "weight_pct_nav": "10.644664"
+        },
+        {
+          "name": "iShares USD Treasury Bond 0-1yr UCITS ETF",
+          "ticker": "IB01",
+          "sleeve_id": "reserve-optionality",
+          "weight_pct_nav": "20.693725"
+        }
+      ],
+      "attribution": {
+        "level": "sleeve",
+        "coverage": "complete",
+        "items": [
+          {
+            "sleeve_id": "physical-scarcity",
+            "effect_pp": "0.013657"
+          },
+          {
+            "sleeve_id": "compute-platforms",
+            "effect_pp": "0.461468"
+          },
+          {
+            "sleeve_id": "survivors-tolls-second-wave",
+            "effect_pp": "0.766853"
+          },
+          {
+            "sleeve_id": "moonshots",
+            "effect_pp": "-0.349117"
+          },
+          {
+            "sleeve_id": "macro-scenario-bets",
+            "effect_pp": "-8.276374"
+          },
+          {
+            "sleeve_id": "reserve-optionality",
+            "effect_pp": "6.094086"
           }
         ]
       }
