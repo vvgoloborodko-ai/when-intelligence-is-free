@@ -96,7 +96,7 @@ export async function renderPartnerPages(root,{production=false}={}) {
   return row;
  }));
  const holdings = table(['Holding', currentAllocation ? 'Sleeve' : 'Part', 'Weight'],
-  [...(currentAllocation ?? d.latestRelease).holdings].sort((a,b) => Number(b.weight_pct_nav) - Number(a.weight_pct_nav)).slice(0,5).map(holding => [
+  [...(currentAllocation ?? d.latestRelease).holdings].sort((a,b) => Number(b.weight_pct_nav) - Number(a.weight_pct_nav)).slice(0,10).map(holding => [
    e(holding.name), e(currentAllocation ? sleeveNames[holding.sleeve_id] : v7.sleeves.find(sleeve => sleeve[0] === holding.sleeve_id)[1]),
    pct(Number(holding.weight_pct_nav),false)
   ]));
