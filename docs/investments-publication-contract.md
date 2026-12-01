@@ -41,16 +41,26 @@ actions.
 
 ## Root object
 
-Every listed root field is required. Unknown fields fail validation.
+Every listed root field is required except where noted. Unknown fields fail validation.
 
 | Field | Type | Rule |
 | --- | --- | --- |
-| `schema_version` | integer | Must equal `1`. |
+| `schema_version` | integer | Version `1` or `2`. Published history may migrate from 1 to 2. |
 | `generated_at` | ISO-8601 UTC timestamp | Canonical UTC with whole seconds (`YYYY-MM-DDTHH:MM:SSZ`); must not predate any effective as-of date, and a release preview rejects a future timestamp. |
 | `conventions` | object | Permanent convention tuple below. |
 | `performance` | array | Revisioned monthly primitive returns from January 2025. |
 | `releases` | array | Revisioned public composition, holdings, attribution, and optional commentary. |
 | `corrections` | array | Additive disclosures for revision 2+ records. Empty array is valid. |
+| `portfolio_allocations` | array | Required in version 2 and excluded from version 1. Contains 1–1,200 public portfolio snapshots. |
+
+Version 2 adds an append-only allocation stream alongside the existing release
+history. Each snapshot supplies `period`, `revision`, `composition`,
+`other_holdings_weight_pct_nav` and `holdings`. The eight sleeve weights plus
+other holdings must reconcile to 100% within 0.0001 percentage point. Public
+positions use the snapshot's sleeve identifiers and fit within their sleeve
+weights. The latest snapshot must cover the latest performance period. First
+revisions are chronological and later revisions append in sequence for their
+period. Invest uses the latest effective snapshot for allocation and positions.
 
 Exact collection/text limits:
 

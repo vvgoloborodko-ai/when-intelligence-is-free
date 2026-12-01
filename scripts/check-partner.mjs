@@ -33,7 +33,7 @@ for(const route of ['', 'invest/']){
  assert.match(html,/assets\/site.css/);
  assert.ok(!html.includes('brand-tagline'));
  assert.match(html,/<p class="footer-disclaimer">Not investment advice or an offer<\/p>/);
- assert.match(html,/WIF_brandmark_build_research_invest.png/);
+ assert.match(html,/WIF_brandmark_research_investments_advisory\.png/);
  assert.ok(!html.includes('viewBox="0 0 36 48"'));
  if(route){
   assert.match(html,/src="https:\/\/read.whenintelligenceisfree.com\/embed\?transparent=1"/);
@@ -52,9 +52,11 @@ for(const route of ['', 'invest/']){
   assert.match(html,/aria-describedby="cumulative-description"/);
   assert.match(html,/aria-describedby="monthly-description"/);
   assert.match(html,/Strategy · gross of fees/);
-  assert.equal((html.match(/class="allocation-track"/g)||[]).length,6);
-  assert.match(html,/Reserve: 44\.3%[^>]*><span style="width:88\.6%"/);
-  assert.match(html,/Scale 0–50%/);
+  assert.equal((html.match(/class="allocation-track"/g)||[]).length,9);
+  assert.match(html,/Cash &amp; reserves: 30\.7%/);
+  assert.match(html,/Other holdings: 3\.2%/);
+  assert.match(html,/<th scope="row">Options overlay<\/th><td>Options<\/td><td>13\.6%<\/td>/);
+  assert.doesNotMatch(html,/Long-term range|Macro above range/);
   const desktop=html.match(/<svg[^>]*class="v7-chart-desktop"[\s\S]*?<\/svg>/)[0];
   assert.deepEqual([...desktop.matchAll(/points="([^"]+)"/g)].map(x=>x[1]),points,'financial chart points unchanged');
   assert.match(html,/30 Nov 2026/);

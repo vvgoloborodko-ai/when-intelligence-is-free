@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-12-01T09:15:56Z",
+  "schema_version": 2,
+  "generated_at": "2026-12-01T11:37:11Z",
   "conventions": {
     "inception_date": "2025-01-01",
     "return_currency": "USD",
@@ -927,6 +927,78 @@
       "period": "2026-07",
       "disclosed_on": "2026-08-20",
       "reason": "Public holding identifiers and approved commentary were added after review."
+    }
+  ],
+  "portfolio_allocations": [
+    {
+      "period": "2026-11",
+      "revision": 1,
+      "composition": [
+        {
+          "sleeve_id": "power-energy",
+          "weight_pct_nav": "7.059931"
+        },
+        {
+          "sleeve_id": "ai-build-cycle",
+          "weight_pct_nav": "14.320397"
+        },
+        {
+          "sleeve_id": "quality-value",
+          "weight_pct_nav": "0.000000"
+        },
+        {
+          "sleeve_id": "software-rails-robotics",
+          "weight_pct_nav": "9.914761"
+        },
+        {
+          "sleeve_id": "china",
+          "weight_pct_nav": "0.000000"
+        },
+        {
+          "sleeve_id": "hard-assets",
+          "weight_pct_nav": "21.267391"
+        },
+        {
+          "sleeve_id": "options",
+          "weight_pct_nav": "13.580112"
+        },
+        {
+          "sleeve_id": "cash-reserves",
+          "weight_pct_nav": "30.662408"
+        }
+      ],
+      "other_holdings_weight_pct_nav": "3.195002",
+      "holdings": [
+        {
+          "ticker": "IB01",
+          "name": "iShares USD Treasury Bond 0-1yr UCITS ETF",
+          "sleeve_id": "cash-reserves",
+          "weight_pct_nav": "20.693725"
+        },
+        {
+          "name": "Options overlay",
+          "sleeve_id": "options",
+          "weight_pct_nav": "13.580112"
+        },
+        {
+          "ticker": "PSLV",
+          "name": "Sprott Physical Silver Trust",
+          "sleeve_id": "hard-assets",
+          "weight_pct_nav": "10.644664"
+        },
+        {
+          "ticker": "MSTR",
+          "name": "Strategy Inc",
+          "sleeve_id": "hard-assets",
+          "weight_pct_nav": "10.622726"
+        },
+        {
+          "ticker": "GOOGL",
+          "name": "Alphabet Inc Class A",
+          "sleeve_id": "ai-build-cycle",
+          "weight_pct_nav": "5.630608"
+        }
+      ]
     }
   ]
 }

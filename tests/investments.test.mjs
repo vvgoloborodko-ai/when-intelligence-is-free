@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
   MAX_PUBLICATION_BYTES,
+  PORTFOLIO_SLEEVE_IDS,
   assertValidPublication,
   derivePublication,
   parsePublicationBytes,
@@ -55,6 +56,28 @@ test("valid synthetic publication passes strict and semantic validation", () => 
   const publication = fixture();
   assert.equal(validatePublication(publication).errors.length, 0);
   assert.equal(assertValidPublication(publication), publication);
+});
+
+test("v2 adds an append-only allocation with a reconciled residual to v1 history", () => {
+  const previous = fixture();
+  const current = structuredClone(previous);
+  current.schema_version = 2;
+  current.generated_at = "2025-04-04T12:00:00Z";
+  current.portfolio_allocations = [{
+    period: "2025-03",
+    revision: 1,
+    composition: PORTFOLIO_SLEEVE_IDS.map(sleeve_id => ({ sleeve_id, weight_pct_nav: "12.000000" })),
+    other_holdings_weight_pct_nav: "4.000000",
+    holdings: [{ name: "Example Grid Company", sleeve_id: "power-energy", weight_pct_nav: "9.000000" }]
+  }];
+  assert.doesNotThrow(() => assertValidPublication(current, { previous }));
+
+  const edited = structuredClone(current);
+  edited.generated_at = "2025-04-05T12:00:00Z";
+  edited.portfolio_allocations[0].holdings[0].weight_pct_nav = "10.000000";
+  assert.throws(() => assertValidPublication(edited, { previous: current }), /published history is immutable/);
+  edited.portfolio_allocations[0].other_holdings_weight_pct_nav = "3.000000";
+  assert.throws(() => assertValidPublication(edited), /composition must sum to 100%/);
 });
 
 test("derived performance compounds primitives and calculates month-end drawdown", () => {

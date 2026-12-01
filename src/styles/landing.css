@@ -27,6 +27,6 @@
 .invest-hero{display:block}.invest-hero>div{max-width:960px}
 .table-group th{font:11px/1.7 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding-top:24px;border-bottom:2px solid var(--rule);color:var(--ink)}
 .contact-secondary{margin-top:20px}.chart-description{font-size:11px;letter-spacing:0;text-transform:none}
-.brand .brand-logo{clip-path:none}
+.brand .brand-logo{clip-path:none;filter:none;aspect-ratio:2172 / 500;object-fit:cover}
 @media(max-width:1100px){.proof .stat{font-size:27px}}
 @media(max-width:760px){.proof{grid-template-columns:1fr}.proof article{border-right:0!important;border-bottom:1px solid var(--rule)}.proof article:last-child{border-bottom:0}.portfolio .table-scroll{overflow-x:auto}.allocation-key{white-space:normal;flex-wrap:wrap}}

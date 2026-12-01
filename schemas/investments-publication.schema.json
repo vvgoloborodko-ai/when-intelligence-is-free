@@ -15,7 +15,10 @@
   ],
   "properties": {
     "schema_version": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "generated_at": {
       "type": "string",
@@ -46,6 +49,14 @@
       "maxItems": 1200,
       "items": {
         "$ref": "#/$defs/correction"
+      }
+    },
+    "portfolio_allocations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1200,
+      "items": {
+        "$ref": "#/$defs/portfolio_allocation"
       }
     }
   },
@@ -482,6 +493,119 @@
           "pattern": "^[^<>\\r\\n]+$"
         }
       }
+    },
+    "portfolio_sleeve_id": {
+      "enum": [
+        "power-energy",
+        "ai-build-cycle",
+        "quality-value",
+        "software-rails-robotics",
+        "china",
+        "hard-assets",
+        "options",
+        "cash-reserves"
+      ]
+    },
+    "portfolio_allocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "period",
+        "revision",
+        "composition",
+        "other_holdings_weight_pct_nav",
+        "holdings"
+      ],
+      "properties": {
+        "period": {
+          "$ref": "#/$defs/period"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "composition": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sleeve_id",
+              "weight_pct_nav"
+            ],
+            "properties": {
+              "sleeve_id": {
+                "$ref": "#/$defs/portfolio_sleeve_id"
+              },
+              "weight_pct_nav": {
+                "$ref": "#/$defs/weight_pct_nav"
+              }
+            }
+          }
+        },
+        "other_holdings_weight_pct_nav": {
+          "$ref": "#/$defs/weight_pct_nav"
+        },
+        "holdings": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/portfolio_holding"
+          }
+        }
+      }
+    },
+    "portfolio_holding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sleeve_id",
+        "weight_pct_nav"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^<>\\r\\n]+$"
+        },
+        "ticker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9][A-Z0-9.:-]{0,19}$"
+        },
+        "sleeve_id": {
+          "$ref": "#/$defs/portfolio_sleeve_id"
+        },
+        "weight_pct_nav": {
+          "$ref": "#/$defs/weight_pct_nav"
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "schema_version": {
+        "const": 2
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "portfolio_allocations"
+    ]
+  },
+  "else": {
+    "not": {
+      "required": [
+        "portfolio_allocations"
+      ]
     }
   }
 }

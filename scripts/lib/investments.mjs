@@ -13,6 +13,10 @@ export const SLEEVE_IDS = Object.freeze([
   "macro-scenario-bets",
   "reserve-optionality"
 ]);
+export const PORTFOLIO_SLEEVE_IDS = Object.freeze([
+  "power-energy", "ai-build-cycle", "quality-value", "software-rails-robotics",
+  "china", "hard-assets", "options", "cash-reserves"
+]);
 
 const FORBIDDEN_PROTOTYPE_KEYS = new Set(["__proto__", "prototype", "constructor"]);
 const FIXED_SIX = /^-?(?:0|[1-9][0-9]{0,6})\.[0-9]{6}$/;
@@ -439,10 +443,10 @@ function scanPublication(value, path, errors) {
   if (typeof value !== "string") return;
 
   if (/\p{Default_Ignorable_Code_Point}/u.test(value)) errors.push(`${path}: invisible default-ignorable characters are forbidden.`);
-  if (/\/releases\/\d+\/holdings\/\d+\/ticker$/.test(path)) return;
+  if (/\/(?:releases|portfolio_allocations)\/\d+\/holdings\/\d+\/ticker$/.test(path)) return;
 
   const text = value.normalize("NFKC").replace(/\s+/g, " ").trim();
-  const instrumentName = /\/releases\/\d+\/(?:holdings\/\d+\/name|attribution\/items\/\d+\/holding_name)$/.test(path);
+  const instrumentName = /\/(?:releases|portfolio_allocations)\/\d+\/(?:holdings\/\d+\/name|attribution\/items\/\d+\/holding_name)$/.test(path);
   const prose = /\/(?:public_description|reason)$/.test(path) || /\/commentary\/paragraphs\/\d+$/.test(path);
   const firewallFlags = new Set(publicationFirewallFlags(value, { instrumentName, prose }));
   if (firewallFlags.has("currency-symbol")) errors.push(`${path}: currency symbols are forbidden.`);
@@ -562,24 +566,24 @@ function validatePerformance(records, generatedAt, correctionMap, errors) {
   return effective;
 }
 
-function validateComposition(items, path, errors) {
-  if (!checkArray(items, path, { minimum: 6, maximum: 6 }, errors)) return new Map();
+function validateComposition(items, path, errors, sleeveIds = SLEEVE_IDS, otherWeight = 0) {
+  if (!checkArray(items, path, { minimum: sleeveIds.length, maximum: sleeveIds.length }, errors)) return new Map();
   const weights = new Map();
   items.forEach((item, index) => {
     const itemPath = `${path}/${index}`;
     if (!checkObject(item, itemPath, ["sleeve_id", "weight_pct_nav"], [], errors)) return;
-    if (!SLEEVE_IDS.includes(item.sleeve_id)) errors.push(`${itemPath}/sleeve_id: unknown public sleeve.`);
+    if (!sleeveIds.includes(item.sleeve_id)) errors.push(`${itemPath}/sleeve_id: unknown public sleeve.`);
     if (weights.has(item.sleeve_id)) errors.push(`${itemPath}/sleeve_id: duplicate public sleeve.`);
     const weight = fixedDecimal(item.weight_pct_nav, `${itemPath}/weight_pct_nav`, errors, { weight: true, minimum: 0, maximum: 100 });
     weights.set(item.sleeve_id, weight ?? 0);
-    if (SLEEVE_IDS[index] !== item.sleeve_id) errors.push(`${itemPath}/sleeve_id: sleeves must use the canonical public order.`);
+    if (sleeveIds[index] !== item.sleeve_id) errors.push(`${itemPath}/sleeve_id: sleeves must use the canonical public order.`);
   });
-  const total = [...weights.values()].reduce((sum, value) => sum + value, 0);
+  const total = [...weights.values()].reduce((sum, value) => sum + value, otherWeight);
   if (Math.abs(total - 100) > 0.0001) errors.push(`${path}: composition must sum to 100% within 0.0001 percentage point.`);
   return weights;
 }
 
-function validateHoldings(items, sleeveWeights, path, errors) {
+function validateHoldings(items, sleeveWeights, path, errors, sleeveIds = SLEEVE_IDS) {
   if (!checkArray(items, path, { minimum: 1, maximum: 200 }, errors)) return new Set();
   const names = new Set();
   const sleeveTotals = new Map();
@@ -593,7 +597,7 @@ function validateHoldings(items, sleeveWeights, path, errors) {
       names.add(normalized);
     }
     if (Object.hasOwn(item, "ticker")) checkString(item.ticker, `${itemPath}/ticker`, { maximum: 20, pattern: PUBLIC_TICKER }, errors);
-    if (!SLEEVE_IDS.includes(item.sleeve_id)) errors.push(`${itemPath}/sleeve_id: unknown public sleeve.`);
+    if (!sleeveIds.includes(item.sleeve_id)) errors.push(`${itemPath}/sleeve_id: unknown public sleeve.`);
     const weight = fixedDecimal(item.weight_pct_nav, `${itemPath}/weight_pct_nav`, errors, { weight: true, minimum: 0.000001, maximum: 100 });
     if (weight !== null) {
       total += weight;
@@ -700,6 +704,35 @@ function validateReleases(records, effectivePerformance, correctionMap, errors) 
   return effective;
 }
 
+function validatePortfolioAllocations(records, performance, errors) {
+  if (!checkArray(records, "/portfolio_allocations", { minimum: 1, maximum: 1200 }, errors)) return;
+  const performancePeriods = new Set(performance.map(record => record.period));
+  const revisions = new Map();
+  let latestPeriod = "";
+  records.forEach((record, index) => {
+    const path = `/portfolio_allocations/${index}`;
+    if (!checkObject(record, path, ["period", "revision", "composition", "other_holdings_weight_pct_nav", "holdings"], [], errors)) return;
+    if (!performancePeriods.has(record.period)) {
+      errors.push(`${path}/period: allocation has no matching performance record.`);
+      return;
+    }
+    const previousRevision = revisions.get(record.period) ?? 0;
+    if (!Number.isInteger(record.revision) || record.revision !== previousRevision + 1 || record.revision > 999) {
+      errors.push(`${path}/revision: allocation revisions must start at 1 and advance in order up to 999.`);
+      return;
+    }
+    if (previousRevision === 0) {
+      if (record.period <= latestPeriod) errors.push(`${path}/period: first allocation revisions must be chronological.`);
+      latestPeriod = record.period;
+    }
+    revisions.set(record.period, record.revision);
+    const otherWeight = fixedDecimal(record.other_holdings_weight_pct_nav, `${path}/other_holdings_weight_pct_nav`, errors, { weight: true, minimum: 0, maximum: 100 });
+    const weights = validateComposition(record.composition, `${path}/composition`, errors, PORTFOLIO_SLEEVE_IDS, otherWeight ?? 0);
+    validateHoldings(record.holdings, weights, `${path}/holdings`, errors, PORTFOLIO_SLEEVE_IDS);
+  });
+  if (latestPeriod !== performance.at(-1)?.period) errors.push("/portfolio_allocations: latest allocation must match the latest performance period.");
+}
+
 function validateCorrections(records, generatedAt, errors) {
   if (!checkArray(records, "/corrections", { maximum: 1200 }, errors)) return new Map();
   const map = new Map();
@@ -803,28 +836,35 @@ export function validateTransition(current, previous) {
   const warnings = [];
   if (!previous) return { errors, warnings };
   if (!deepEqual(current.conventions, previous.conventions)) errors.push("/conventions: permanent convention tuple is immutable after first publication.");
-  if (current.schema_version !== previous.schema_version) errors.push("/schema_version: schema version cannot change inside this contract.");
+  if (current.schema_version !== previous.schema_version && !(previous.schema_version === 1 && current.schema_version === 2)) {
+    errors.push("/schema_version: only a forward migration from version 1 to version 2 is supported.");
+  }
   if (Date.parse(current.generated_at) <= Date.parse(previous.generated_at)) errors.push("/generated_at: must advance beyond the previous publication.");
-  for (const key of ["performance", "releases", "corrections"]) {
-    if (!Array.isArray(current[key]) || !Array.isArray(previous[key])) continue;
-    if (current[key].length < previous[key].length) {
+  const historyKeys = ["performance", "releases", "corrections", "portfolio_allocations"];
+  for (const key of historyKeys) {
+    const priorRecords = previous[key] ?? [];
+    if (!Array.isArray(current[key]) || !Array.isArray(priorRecords)) continue;
+    if (current[key].length < priorRecords.length) {
       errors.push(`/${key}: append-only history cannot remove records.`);
       continue;
     }
-    previous[key].forEach((record, index) => {
+    priorRecords.forEach((record, index) => {
       if (!deepEqual(current[key][index], record)) errors.push(`/${key}/${index}: published history is immutable; append a correction revision instead.`);
     });
   }
-  const appended = ["performance", "releases", "corrections"].some((key) => Array.isArray(current[key]) && Array.isArray(previous[key]) && current[key].length > previous[key].length);
-  if (!appended) errors.push("/: publication update must append a new close or correction, not only change metadata.");
+  const appended = historyKeys.some(key => Array.isArray(current[key]) && current[key].length > (previous[key]?.length ?? 0));
+  if (!appended) errors.push("/: publication update must append a new close, correction or allocation, not only change metadata.");
   return { errors, warnings };
 }
 
 export function validatePublication(data, { previous = null } = {}) {
   const errors = [];
   const warnings = [];
-  if (!checkObject(data, "", ["schema_version", "generated_at", "conventions", "performance", "releases", "corrections"], [], errors)) return { errors, warnings };
-  checkConst(data.schema_version, 1, "/schema_version", errors);
+  const required = ["schema_version", "generated_at", "conventions", "performance", "releases", "corrections"];
+  const isV2 = data?.schema_version === 2;
+  if (isV2) required.push("portfolio_allocations");
+  if (!checkObject(data, "", required, [], errors)) return { errors, warnings };
+  if (!isV2) checkConst(data.schema_version, 1, "/schema_version", errors);
   let generatedAt = null;
   if (typeof data.generated_at !== "string" || !TIMESTAMP.test(data.generated_at) || !Number.isFinite(Date.parse(data.generated_at))) {
     errors.push("/generated_at: expected a real UTC timestamp with whole seconds.");
@@ -836,6 +876,7 @@ export function validatePublication(data, { previous = null } = {}) {
   const correctionMap = validateCorrections(data.corrections, generatedAt, errors);
   const performance = validatePerformance(data.performance, generatedAt, correctionMap, errors);
   validateReleases(data.releases, performance, correctionMap, errors);
+  if (isV2) validatePortfolioAllocations(data.portfolio_allocations, performance, errors);
   validateCorrectionReferences(data.performance, data.releases, correctionMap, errors);
   validateFiniteCumulative(performance, errors);
 
