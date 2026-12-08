@@ -45,8 +45,7 @@ const cases = [
     role: 'Head of Product · Shareholder · 2021–2025',
     situation: 'DEGIRO’s founders invited me into their venture builder, APC, as a shareholder to scale product at Woolsocks, a cashback app linked to people’s bank accounts. I built six product teams across Amsterdam and the Baltics for the growth everyone expected. It came in below plan, and the founder cut capacity.',
     action: 'With a smaller team I took the product funnel myself, from install and sign-up to the actions people came back for, and used it to find where users got value. I argued for focusing a broad proposition on cashback and led the integration of five acquired businesses into one app.',
-    result: '<strong>Management decisions moved onto funnel numbers,</strong> and over time the business focused on cashback. The app passed three million users, including those from acquired businesses, with about 300,000 active every month.',
-    open: true
+    result: '<strong>Management decisions moved onto funnel numbers,</strong> and over time the business focused on cashback. The app passed three million users, including those from acquired businesses, with about 300,000 active every month.'
   },
   {
     label: 'Consulting · Fortune Global 500 banks',
@@ -55,14 +54,14 @@ const cases = [
     role: 'Programme & Portfolio Lead, 2007–2013 · Head of Business Unit, 2014–2017',
     situation: 'I took over a 200-person consulting unit for banks that barely broke even. Project managers owned their P&L but had little say over staffing and no one to mentor them. Inexperienced teams on demanding fixed-price contracts produced loss-making projects.',
     action: 'I dissolved the separate project management department, led the managers myself, replaced about half of my direct reports, changed the incentives and dropped work that could not pay. The work moved into five client portfolios that the resource departments staffed, and I mentored the portfolio leaders in the field while running a portfolio of my own.',
-    result: 'Revenue grew from <strong>$7M to $15M</strong> and margin from roughly <strong>breakeven to about 30%</strong> in three years, and the unit grew to about 250 people. After I left, the leaders I had appointed took the model past 1,000 people.',
-    open: true
+    result: 'Revenue grew from <strong>$7M to $15M</strong> and margin from roughly <strong>breakeven to about 30%</strong> in three years, and the unit grew to about 250 people. After I left, the leaders I had appointed took the model past 1,000 people.'
   },
   {
     label: 'Payments start-up · Founder',
     title: 'Paying pilots, four pivots and the decision to close.',
     company: 'SmartPay',
     role: 'Founder · 2018–2019',
+    stat: '4 pivots',
     situation: 'My own payments start-up. As a team from Eastern Europe we were accepted into a Dutch accelerator and raised funding to test the first hypothesis with customers.',
     action: 'The first hypothesis failed in pilots. We pivoted four times. Each pivot meant a new hypothesis, a changed product and another round of customer tests.',
     result: 'No version showed enough demand to build a business around, so I wound the company down. I could see the thesis weakening before I was ready to stop.'
@@ -143,9 +142,9 @@ export function renderAbout({ bookCall, email }) {
     <img src="/assets/portrait.jpeg" width="800" height="1000" alt="Vladimir Goloborodko">
   </section>
   <div class="wrap proof">${milestones.map(([label, stat, body]) => `<article><p class="eyebrow">${label}</p><p class="stat">${stat}</p><p>${body}</p></article>`).join('')}</div>
-  ${rail('record', '01', 'Record', `<h2>Selected decisions</h2>
-    ${cases.map(({ label, title, company, role, situation, action, result, open }) => `<details class="seat"${open ? ' open' : ''}>
-      <summary><span class="eyebrow">${label}</span><h3>${title}</h3><p><strong>${company}</strong> · ${escapeHtml(role)}</p>${open ? '' : '<span class="seat-stat">4 pivots</span>'}<span class="toggle" aria-hidden="true"></span></summary>
+  ${rail('record', '01', 'Record', `<h2>Selected cases</h2>
+    ${cases.map(({ label, title, company, role, situation, action, result, open, stat }) => `<details class="seat"${open ? ' open' : ''}>
+      <summary><span class="eyebrow">${label}</span><h3>${title}</h3><p><strong>${company}</strong> · ${escapeHtml(role)}</p>${stat ? `<span class="seat-stat">${stat}</span>` : ''}<span class="toggle" aria-hidden="true"></span></summary>
       <div class="seat-grid"><div><p class="micro">Situation</p><p>${situation}</p></div><div><p class="micro">What I did</p><p>${action}</p></div><div><p class="micro">Result</p><p>${result}</p></div></div>
     </details>`).join('')}`)}
   ${rail('now', '02', 'Now', `<h2>When Intelligence Is Free</h2>

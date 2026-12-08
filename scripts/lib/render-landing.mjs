@@ -34,27 +34,23 @@ export async function renderPartnerPages(root,{production=false}={}) {
  const rendered=renderInvestments(publication,JSON.parse(await read('src/content/investment-sleeves.json')),{buildDate:new Date().toISOString().slice(0,10)});
  const d=rendered.derived,m=partnerMetrics(d.effectivePerformance);
  const date=value=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
- const context=`${date(publication.conventions.inception_date)}–${date(d.asOfDate)} · ${e(publication.conventions.return_currency)} · gross of fees · Nasdaq-100 price return · unaudited · Past performance does not predict future returns`;
- const embed = (loading='lazy') => `<iframe title="Subscribe to the monthly review" src="${R}embed?transparent=1&amp;light=1" width="480" height="150" loading="${loading}"></iframe>
-   <p class="micro embed-link">${external(R+'subscribe', 'Subscribe on Substack ↗')}</p>`;
- const signup = (title, description, variant='card') => {
-  const panel = `<div><p class="eyebrow">${variant==='band'?'The monthly letter':'The monthly review'}</p><h2>${title}</h2><p>${description}</p></div><div>${embed(variant==='card'?'eager':'lazy')}</div>`;
-  return variant==='card'
-   ? `<aside class="signup signup-card">${panel}</aside>`
-   : `<section class="signup" id="monthly-letter"><div class="wrap signup-grid">${panel}</div></section>`;
- };
+ const dateAndCurrency = `${date(publication.conventions.inception_date)}–${date(d.asOfDate)} · ${e(publication.conventions.return_currency)}`;
+ const context = `${dateAndCurrency} · gross of fees, after trading costs · Nasdaq-100 price return · unaudited · Past performance does not predict future returns`;
+ const embed = (dark = false) => `<iframe class="signup-embed" title="Subscribe to the monthly letter" src="${R}embed?transparent=1${dark ? '&amp;light=1' : ''}" width="480" height="320" style="border: 0; background: transparent" frameborder="0" scrolling="no" loading="${dark ? 'lazy' : 'eager'}"></iframe>`;
+ const signup = (title, description) => `<aside class="signup-card">
+   <p class="eyebrow">The monthly letter</p><h2>${title}</h2><p>${description}</p>${embed()}
+ </aside>`;
  const reviewDescription = 'What changed in the AI cycle, what I decided and why.';
- const investDescription = 'Where the cycle stands, what changed and what the portfolio did. One email after every month-end.';
  const essays = [
   ['Who Gets Rich When Intelligence Is Free?', 'What becomes worth owning when intelligence stops being scarce.', R+'p/thesis'],
   ['Every Technology Boom Borrows From the Future', 'How the rush to finance a technology changes who profits from it.', R+'p/time-path']
  ];
  const home = renderResearch({
-  signup: signup('Follow the cycle', reviewDescription),
+  signup: signup('Who profits from AI?', 'I look at how cheaper AI shifts profits between companies and how that shapes my investments.'),
   latestReview: v7.reviews[0], essays, external,
   proof: {
    strategy: pct(d.summary.strategyCumulativePct), benchmark: pct(d.summary.benchmarkCumulativePct),
-   annual: pct(m.annual(m.s)), context
+   annual: pct(m.annual(m.s)), context: `${dateAndCurrency} · Nasdaq-100 price return · Unaudited`
   }
  });
  const about = renderAbout({ bookCall: external(CALL,'Book a call ↗'), email: `<a class="email-link" aria-describedby="email-copy-status" href="mailto:&#118;&#108;&#97;&#100;&#64;&#119;&#104;&#101;&#110;&#105;&#110;&#116;&#101;&#108;&#108;&#105;&#103;&#101;&#110;&#99;&#101;&#105;&#115;&#102;&#114;&#101;&#101;&#46;&#99;&#111;&#109;">Email</a>` });
@@ -95,30 +91,28 @@ export async function renderPartnerPages(root,{production=false}={}) {
    e(holding.name), e(currentAllocation ? sleeveNames[holding.sleeve_id] : v7.sleeves.find(sleeve => sleeve[0] === holding.sleeve_id)[1]),
    pct(Number(holding.weight_pct_nav),false)
   ]));
- const invest=`<section class="wrap invest-hero"><div><p class="eyebrow">AI Capital Cycle Strategy</p><h1>Investing through<br>the AI capital cycle</h1><p class="lead">Railways and the internet changed the economy and followed the same capital cycle: money arrived before the earnings, prices ran ahead and then corrected. The lasting fortunes went to investors who owned the right assets at the right point in the cycle.</p><p class="lead">I expect AI to follow the same path over the coming decade. For public-market investors I think it is a once-in-a-generation opportunity, but not one to buy and wait on. This portfolio follows the cycle month by month.</p></div>${signup('Follow the cycle', investDescription)}</section>
+ const invest=`<section class="wrap invest-hero"><div><p class="eyebrow">AI Capital Cycle Strategy</p><h1>Investing through<br>the AI capital cycle</h1><p class="lead">Railways and the internet changed the economy and followed the same capital cycle: money arrived before the earnings, prices ran ahead and then corrected. The lasting fortunes went to investors who owned the right assets at the right point in the cycle.</p><p class="lead">I expect AI to follow the same path over the coming decade. For public-market investors I think it is a once-in-a-generation opportunity, but not one to buy and wait on. This portfolio follows the cycle month by month.</p></div>${signup('What I own and why', 'How my portfolio performed, what I changed and what I chose to keep.')}</section>
  <div class="wrap research-strip"><p class="micro">The research behind it</p>${essays.map(([title,summary,url],i)=>`<article><p class="eyebrow">${['Where will the profits go?', 'When does it become an investment?'][i]}</p><h2>${external(url, e(title)+' ↗')}</h2><p>${e(summary)}</p></article>`).join('')}</div>
- <nav class="wrap section-nav" aria-label="Investments sections"><a href="#performance">Performance ↓</a><a href="#portfolio">Portfolio ↓</a><a href="#reviews">Reviews ↓</a><a href="#monthly-letter">Monthly letter ↓</a></nav>
- <section id="performance" class="wrap invest-section"><div class="section-heading"><h2>Returns and risk</h2><p class="micro">Month-end · ${date(d.asOfDate)} · Unaudited</p></div>${chartViews}<div class="two results"><div><h3>Returns</h3>${returns}</div><div><h3>Risk</h3>${risk}<p>A concentrated portfolio moves more than the index. The reserve provides capital to buy the correction.</p></div></div><p class="micro context">Month-end, ${context.replace('gross of fees','gross of fees, after trading costs')}</p></section>
+ <nav class="wrap section-nav" aria-label="Investments sections"><a href="#performance">Performance ↓</a><a href="#portfolio">Portfolio ↓</a><a href="#reviews">Reviews ↓</a></nav>
+ <section id="performance" class="wrap invest-section"><div class="section-heading"><h2>Returns and risk</h2><p class="micro">Month-end · ${date(d.asOfDate)} · Unaudited</p></div>${chartViews}<div class="two results"><div><h3>Returns</h3>${returns}</div><div><h3>Risk</h3>${risk}<p>A concentrated portfolio moves more than the index. The reserve provides capital to buy the correction.</p></div></div><p class="micro context">Month-end, ${context}</p></section>
  <section id="portfolio" class="wrap invest-section"><div class="section-heading"><h2>Where the portfolio stands</h2><p class="micro">${date(d.asOfDate)}</p></div>${currentAllocation ? '' : '<p class="intro">AI equities are below their long-term range while prices run ahead of profits. The balance sits in reserve and in hard assets.</p>'}<div class="two portfolio"><div><h3>${currentAllocation ? 'Allocation by sleeve' : 'Allocation by part'}</h3>${allocation}<p class="micro allocation-key"><b></b> ${currentAllocation ? 'Weight ·' : 'Today <i></i> Long-term range ·'} Scale 0–${allocationScale}%</p></div><div><h3>${currentAllocation ? 'Largest published positions' : 'Largest positions'}</h3>${holdings}</div></div>${currentAllocation ? '' : `<div class="three portfolio-notes">${[['AI parts below range','The AI parts are filled from the reserve when prices correct, on signals set in advance.'],['Macro above range','The macro weight falls as new money goes to the AI parts.'],['Reserve above range','Cash, short-term bonds and put options, held for the correction.']].map(([title,body])=>`<article><h3>${title}</h3><p>${body}</p></article>`).join('')}</div>`}</section>
- <section id="reviews" class="wrap invest-section"><div class="section-heading"><h2>Monthly reviews</h2>${external(R+'archive','All reviews ↗')}</div><p class="intro">Each review says where the cycle stands, what changed and what the portfolio did.</p><div class="reviews">${v7.reviews.slice(0,3).map(([date,title,body,url],i)=>`<article><p class="eyebrow">${i===0?'Latest · ':''}${e(date)}</p><div><h3>${external(url,e(title))}</h3><p>${e(body)}</p></div>${external(url,'Read ↗', `Read ${title}`)}</article>`).join('')}</div></section>${signup('Follow the portfolio', investDescription, 'band')}`;
+ <section id="reviews" class="wrap invest-section"><div class="section-heading"><h2>Monthly reviews</h2>${external(R+'archive','All reviews ↗')}</div><p class="intro">Each review says where the cycle stands, what changed and what the portfolio did.</p><div class="reviews">${v7.reviews.slice(0,3).map(([date,title,body,url],i)=>`<article><p class="eyebrow">${i===0?'Latest · ':''}${e(date)}</p><div><h3>${external(url,e(title))}</h3><p>${e(body)}</p></div>${external(url,'Read ↗', `Read ${title}`)}</article>`).join('')}</div></section>`;
  const original=await read('dist/index.html');
  const assetVersion=createHash('sha256').update(await read('src/styles/landing.css')).update(await read('src/scripts/landing.js')).digest('hex').slice(0,12);
  const pages = {
   home: {path:'/', label:'Research', title:'When Intelligence Is Free', description:'Research on who captures value when intelligence becomes cheap, the AI capital cycle and the live investment record.', body:home},
   invest: {path:'/invest/', label:'Investments', title:'Investments · When Intelligence Is Free', description:'Investing through the AI capital cycle. Returns, risk, portfolio and monthly reviews.', body:invest},
-  about: {path:'/about/', label:'About', title:'About Vladimir Goloborodko · When Intelligence Is Free', description:'Vladimir Goloborodko builds and scales digital products. Selected decisions in fintech, consulting and payments.', body:about}
+  about: {path:'/about/', label:'About', title:'About Vladimir Goloborodko · When Intelligence Is Free', description:'Vladimir Goloborodko builds and scales digital products. Selected cases in fintech, consulting and payments.', body:about}
  };
  const links = Object.entries(pages);
  const navLinks = key => links.map(([route,{path,label}])=>`<a href="${path}"${route===key?' aria-current="page"':''}>${label}</a>`).join('');
  const header = key => `<a class="skip-link" href="#site-content">Skip to content</a>
  <header id="top" class="wrap header"><a class="brand" href="/"><img src="/assets/logo.svg" width="40" height="40" alt=""><span>When Intelligence Is Free</span></a>
- <nav aria-label="Main navigation">${navLinks(key)}<a class="btn" href="${key==='invest'?'#monthly-letter':'#subscribe'}">Subscribe</a></nav></header>`;
+ <nav aria-label="Main navigation">${navLinks(key)}<a class="btn" href="#subscribe">Subscribe</a></nav></header>`;
  const copyrightYear = new Date().getUTCFullYear();
  const footerLine = `<div class="footer-line"><p>© ${copyrightYear} When Intelligence Is Free</p><p class="footer-disclaimer">Not investment advice or an offer</p><a href="#top">Back to top ↑</a></div>`;
- const footer = key => key==='invest'
-  ? `<footer class="wrap site-footer-compact">${footerLine}</footer>`
-  : `<footer class="navy editorial-footer" id="subscribe"><div class="wrap"><div class="footer-grid">
-     <section><p class="eyebrow">The monthly review</p><h2>Follow the cycle</h2><p>${reviewDescription}</p>${embed()}</section>
+ const footer = key => `<footer class="navy editorial-footer" id="subscribe"><div class="wrap"><div class="footer-grid">
+     <section><p class="eyebrow">The monthly review</p><h2>Follow the cycle</h2><p>${reviewDescription}</p>${embed(true)}</section>
      <nav aria-label="Site"><p class="micro">Site</p>${navLinks(key)}</nav>
      <nav aria-label="Elsewhere"><p class="micro">Elsewhere</p>${external(R,'Substack ↗')}${external(L,'LinkedIn ↗')}</nav>
     </div>${footerLine}</div></footer>`;
