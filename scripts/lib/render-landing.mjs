@@ -121,9 +121,9 @@ export async function renderPartnerPages(root,{production=false}={}) {
  for(const base of ['dist','dist/client']) for(const old of ['research','advisory','investments','about','strategy','performance','certificate','letter']) await rm(resolve(root,base,old),{recursive:true,force:true});
  for(const [key,{path,title,description,body}] of links){
   let head=original.slice(0,original.indexOf('</head>')).replace(/<title>[\s\S]*?<\/title>/,`<title>${title}</title>`).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'').replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g,`$1${e(description)}"`).replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*"/g,`$1${e(title)}"`).replace(/(<meta property="og:url" content=")[^"]*"/,`$1https://whenintelligenceisfree.com${path}"`).replace(/<link rel="canonical"[^>]*>/,`<link rel="canonical" href="https://whenintelligenceisfree.com${path}">`).replace(/<meta name="robots"[^>]*>/,`<meta name="robots" content="${production?'index,follow,max-image-preview:large':'noindex,nofollow'}">`);
-  // Owner chose to retain the current sharing card on 17 November 2026 (M1).
-  const socialImage='social-ai-capital-cycle-v2-1200x630.png';
-  const socialAlt='When Intelligence Is Free · AI Capital Cycle Strategy. Buildout · Digestion · Diffusion.';
+  const [socialImage,socialAlt] = key==='about'
+   ? ['social-about-1200x630.png','Vladimir Goloborodko · I build and scale digital products. 12 squads at DEGIRO, 5 acquisitions at Woolsocks, and breakeven to 30% margin at Technoserv.']
+   : ['social-ai-capital-cycle-v2-1200x630.png','When Intelligence Is Free · AI Capital Cycle Strategy. Buildout · Digestion · Diffusion.'];
   head=head.replace(/en_US/g,'en_GB').replace(/(<meta (?:property|name)="(?:og:image(?::secure_url)?|twitter:image)" content=")[^"]*"/g,`$1https://whenintelligenceisfree.com/assets/${socialImage}"`).replace(/(<meta (?:property|name)="(?:og:image:alt|twitter:image:alt)" content=")[^"]*"/g,`$1${e(socialAlt)}"`).replace(/—/g,'·');
   if(key==='about')head+=`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Vladimir Goloborodko',url:'https://whenintelligenceisfree.com/about/',image:'https://whenintelligenceisfree.com/assets/portrait.jpeg',sameAs:[L,R]})}</script>`;
   const dest=resolve(root,'dist',key==='home'?'':key);await mkdir(dest,{recursive:true});

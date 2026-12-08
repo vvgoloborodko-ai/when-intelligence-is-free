@@ -45,6 +45,7 @@ const IDENTITY_ASSETS = Object.freeze([
   [resolve(ROOT, "logos/social-home-1728x910.png"), "social-home.png"],
   [resolve(ROOT, "logos/social-research-1200x630.png"), "social-research.png"],
   [resolve(ROOT, "logos/social-investments-1200x630.png"), "social-investments.png"],
+  [resolve(ROOT, "logos/social-about-1200x630.png"), "social-about-1200x630.png"],
   [resolve(ROOT, "logos/social-advisory-1200x630.png"), "social-advisory.png"]
 ]);
 

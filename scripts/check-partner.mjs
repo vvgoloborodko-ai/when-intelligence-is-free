@@ -97,6 +97,12 @@ for(const route of ['', 'invest/', 'about/']){
  }
  assert.ok(!html.includes('—'),'no em dashes in published HTML');
  assert.match(html,/property="og:locale" content="en_GB"/);
+ const socialImage = route==='about/' ? 'social-about-1200x630.png' : 'social-ai-capital-cycle-v2-1200x630.png';
+ for(const field of ['og:image','og:image:secure_url','twitter:image']){
+  assert.ok(html.includes(`"${field}" content="https://whenintelligenceisfree.com/assets/${socialImage}"`));
+ }
+ assert.match(html,/property="og:image:width" content="1200"/);
+ assert.match(html,/property="og:image:height" content="630"/);
  assert.ok(!/\b(?:fund|certificate|LeverageAI)\b/i.test(html));
  assert.match(html,/rel="apple-touch-icon"/);assert.match(html,/rel="icon"/);
 }
@@ -110,6 +116,14 @@ for(const old of ['research','advisory','strategy','performance','certificate','
 const sitemap=await read('dist/sitemap.xml');
 assert.equal((sitemap.match(/<loc>/g)||[]).length,3);
 const worker=await import('../dist/_worker.js?landing');
+const aboutImage=await readFile(resolve(root,'dist/assets/social-about-1200x630.png'));
+assert.deepEqual(aboutImage,await readFile(resolve(root,'logos/social-about-1200x630.png')));
+assert.deepEqual([aboutImage.readUInt32BE(16),aboutImage.readUInt32BE(20)],[1200,630]);
+const aboutHtml=await read('dist/about/index.html');
+const whatsappAbout=await worker.default.fetch(new Request('https://example.test/about/',{
+ headers:{'User-Agent':'WhatsApp/2.26.1'}
+}),{ASSETS:{fetch:async()=>new Response(aboutHtml,{headers:{'Content-Type':'text/html'}})}});
+assert.equal(await whatsappAbout.text(),aboutHtml);
 for(const [from,to] of [['/research','/'],['/advisory','/about/'],['/investments','/invest/']]){
  for(const path of [from,from+'/',from+'/index.html']){
   const response=await worker.default.fetch(new Request('https://example.test'+path+'?from=old'),{});

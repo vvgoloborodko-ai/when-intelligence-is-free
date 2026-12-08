@@ -55,7 +55,8 @@ export default {
 
     const headers = new Headers(response.headers);
     addVaryUserAgent(headers);
-    if (!isWhatsAppPreviewRequest(request) || !response.ok || request.method === "HEAD") {
+    const isAbout = ["/about", "/about/", "/about/index.html"].includes(url.pathname);
+    if (isAbout || !isWhatsAppPreviewRequest(request) || !response.ok || request.method === "HEAD") {
       return new Response(response.body, {
         status: response.status,
         statusText: response.statusText,
