@@ -29,16 +29,23 @@ const TYPES = new Map([
 const meta = JSON.parse(await readFile(META, "utf8"));
 await buildSite({ requirePublication: process.argv.includes("--require-publication") });
 const partnerPreview = process.argv.includes('--partner-preview');
+const landingRedirects = new Map();
 if (partnerPreview) {
   const { renderPartnerPages } = await import('./lib/render-partner.mjs');
   await renderPartnerPages(ROOT);
+  const rules = await readFile(resolve(DIST, '_redirects'), 'utf8');
+  for (const rule of rules.trim().split('\n')) {
+    const [from, to] = rule.split(' ');
+    landingRedirects.set(from, to);
+  }
 }
 
 const server = createServer(async (request, response) => {
   try {
     const url = new URL(request.url, `http://${request.headers.host || "localhost"}`);
-    if (partnerPreview && ['/about', '/about/', '/about/index.html'].includes(url.pathname)) {
-      response.writeHead(301, { Location: `/${url.search}` });
+    const landingRedirect = landingRedirects.get(url.pathname);
+    if (landingRedirect) {
+      response.writeHead(301, { Location: `${landingRedirect}${url.search}` });
       response.end();
       return;
     }

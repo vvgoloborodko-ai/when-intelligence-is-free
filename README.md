@@ -1,19 +1,18 @@
 # When Intelligence Is Free website
 
-## Current production — Home and Invest, November 2026
+## Current website
 
-The public site has two pages: Home for employers and partners, and Invest for
-co-investors and friends and family. Build and Contact link to Home sections;
-Research opens the publication. Only the former About URL redirects to Home.
-Other former partner pages are removed. The existing portrait, native Substack
-embeds, publication-derived charts and data, Calendly and LinkedIn remain.
-See [release approval and rollback](docs/landing-release-2026-11-16.md).
+The public site has three pages. Research is the homepage, Investments lives at
+`/invest/`, and About lives at `/about/`. Older `/research/`, `/investments/`,
+and `/advisory/` URLs redirect to their current destinations. Investments
+renders the cumulative and monthly charts from the publication handoff.
+Subscription forms use native Substack embeds.
 
 Run `npm run check` to validate sources, run regression and landing checks,
 and build production. `npm run build:release` produces the indexable `dist`
 for Cloudflare Pages. GitHub main deploys to
 `https://whenintelligenceisfree.com`. Use `npm run preview:partner` for a local
-noindex preview of the two-page site.
+noindex preview of the current site.
 
 The architecture and earlier release notes below document the protected
 baseline, which is still used by the publication regression suite. Their older
