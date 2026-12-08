@@ -36,17 +36,18 @@ export async function renderPartnerPages(root,{production=false}={}) {
  const date=value=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
  const dateAndCurrency = `${date(publication.conventions.inception_date)}–${date(d.asOfDate)} · ${e(publication.conventions.return_currency)}`;
  const context = `${dateAndCurrency} · gross of fees, after trading costs · Nasdaq-100 price return · unaudited · Past performance does not predict future returns`;
- const embed = (dark = false) => `<iframe class="signup-embed" title="Subscribe to the monthly letter" src="${R}embed?transparent=1${dark ? '&amp;light=1' : ''}" width="480" height="320" style="border: 0; background: transparent" frameborder="0" scrolling="no" loading="${dark ? 'lazy' : 'eager'}"></iframe>`;
+ const embed = (dark = false) => `<iframe class="signup-embed" title="Subscribe to the monthly letter" src="${R}embed?transparent=1${dark ? '&amp;light=1' : ''}" width="480" height="150" style="border: 0; background: transparent" frameborder="0" scrolling="no" loading="${dark ? 'lazy' : 'eager'}"></iframe>`;
  const signup = (title, description) => `<aside class="signup-card">
    <p class="eyebrow">The monthly letter</p><h2>${title}</h2><p>${description}</p>${embed()}
  </aside>`;
- const reviewDescription = 'What changed in the AI cycle, what I decided and why.';
+ const researchLetterTitle = 'Who profits from AI?';
+ const researchLetterDescription = 'I look at how cheaper AI shifts profits between companies and how that shapes my investments.';
  const essays = [
   ['Who Gets Rich When Intelligence Is Free?', 'What becomes worth owning when intelligence stops being scarce.', R+'p/thesis'],
   ['Every Technology Boom Borrows From the Future', 'How the rush to finance a technology changes who profits from it.', R+'p/time-path']
  ];
  const home = renderResearch({
-  signup: signup('Who profits from AI?', 'I look at how cheaper AI shifts profits between companies and how that shapes my investments.'),
+  signup: signup(researchLetterTitle, researchLetterDescription),
   latestReview: v7.reviews[0], essays, external,
   proof: {
    strategy: pct(d.summary.strategyCumulativePct), benchmark: pct(d.summary.benchmarkCumulativePct),
@@ -107,12 +108,12 @@ export async function renderPartnerPages(root,{production=false}={}) {
  const links = Object.entries(pages);
  const navLinks = key => links.map(([route,{path,label}])=>`<a href="${path}"${route===key?' aria-current="page"':''}>${label}</a>`).join('');
  const header = key => `<a class="skip-link" href="#site-content">Skip to content</a>
- <header id="top" class="wrap header"><a class="brand" href="/"><img src="/assets/logo.svg" width="40" height="40" alt=""><span>When Intelligence Is Free</span></a>
+ <header id="top" class="wrap header"><a class="brand" href="/"><img src="/assets/brand/WIF_brandmark_research_investments_advisory.png" width="2172" height="724" alt="When Intelligence Is Free"></a>
  <nav aria-label="Main navigation">${navLinks(key)}<a class="btn" href="#subscribe">Subscribe</a></nav></header>`;
  const copyrightYear = new Date().getUTCFullYear();
  const footerLine = `<div class="footer-line"><p>© ${copyrightYear} When Intelligence Is Free</p><p class="footer-disclaimer">Not investment advice or an offer</p><a href="#top">Back to top ↑</a></div>`;
  const footer = key => `<footer class="navy editorial-footer" id="subscribe"><div class="wrap"><div class="footer-grid">
-     <section><p class="eyebrow">The monthly review</p><h2>Follow the cycle</h2><p>${reviewDescription}</p>${embed(true)}</section>
+     <section><p class="eyebrow">The monthly letter</p><h2>${researchLetterTitle}</h2><p>${researchLetterDescription}</p>${embed(true)}</section>
      <nav aria-label="Site"><p class="micro">Site</p>${navLinks(key)}</nav>
      <nav aria-label="Elsewhere"><p class="micro">Elsewhere</p>${external(R,'Substack ↗')}${external(L,'LinkedIn ↗')}</nav>
     </div>${footerLine}</div></footer>`;

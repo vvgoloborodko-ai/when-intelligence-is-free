@@ -34,14 +34,15 @@ for(const route of ['', 'invest/', 'about/']){
  assert.match(html,/assets\/site.css/);
  assert.ok(!html.includes('brand-tagline'));
  assert.match(html,/<p class="footer-disclaimer">Not investment advice or an offer<\/p>/);
- assert.match(html,/<a class="brand" href="\/"[^>]*><img src="\/assets\/logo\.svg"[^>]*><span>When Intelligence Is Free<\/span><\/a>/);
+ assert.match(html,/<a class="brand" href="\/"><img src="\/assets\/brand\/WIF_brandmark_research_investments_advisory\.png" width="2172" height="724" alt="When Intelligence Is Free"><\/a>/);
  const nav = html.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)[1];
  assert.match(nav,new RegExp(`href="/${route}" aria-current="page"`));
  assert.match(nav,/href="#subscribe">Subscribe<\/a>/);
  assert.doesNotMatch(html,/Subscribe on Substack|monthly-letter/);
  const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
  assert.equal(footer.replace(' aria-current="page"',''),homeFooter);
- const embeds = [...html.matchAll(/<iframe class="signup-embed" title="Subscribe to the monthly letter" src="([^"]+)" width="480" height="320" style="border: 0; background: transparent" frameborder="0" scrolling="no" loading="(eager|lazy)"><\/iframe>/g)];
+ assert.match(footer,/<h2>Who profits from AI\?<\/h2><p>I look at how cheaper AI shifts profits between companies and how that shapes my investments\.<\/p>/);
+ const embeds = [...html.matchAll(/<iframe class="signup-embed" title="Subscribe to the monthly letter" src="([^"]+)" width="480" height="150" style="border: 0; background: transparent" frameborder="0" scrolling="no" loading="(eager|lazy)"><\/iframe>/g)];
  const bright = ['https://read.whenintelligenceisfree.com/embed?transparent=1','eager'];
  const dark = ['https://read.whenintelligenceisfree.com/embed?transparent=1&amp;light=1','lazy'];
  assert.deepEqual(embeds.map(([,src,loading])=>[src,loading]),route==='about/'?[dark]:[bright,dark]);

@@ -5,8 +5,9 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Brand lockup and components use the established site tokens and typefaces. */
-.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;font:500 15px/1.2 var(--mono);letter-spacing:.035em;text-transform:uppercase}
-.brand img{display:block;flex:none}
+.brand{display:block;flex:0 1 320px;max-width:100%}
+/* Keep the lighthouse and the PNG wordmark above the original tagline. */
+.brand img{display:block;width:100%;height:auto;clip-path:polygon(0 0,100% 0,100% 63%,16% 63%,16% 100%,0 100%)}
 
 .btn{font:20px/1.4 var(--body);padding:8px 24px;min-height:48px;border:1px solid var(--ink);border-radius:2px}
 .copy-email{border:0;background:none;padding:0;color:var(--ink2);font:14px/1.5 var(--mono);display:inline-flex;align-items:center;gap:12px;text-align:left;cursor:pointer;max-width:100%}
@@ -94,7 +95,7 @@
   .editorial-grid article{padding-inline:13px}
 }
 @media(max-width:760px){
-  .brand{font-size:13px}
+  .brand{flex-basis:280px}
   .header nav{gap:8px;font-size:15px}
   .header .btn{font-size:15px;padding-inline:9px}
   .research-hero,.home-hero{grid-template-columns:1fr;gap:22px;padding-block:34px}
