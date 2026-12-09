@@ -36,18 +36,19 @@ export async function renderPartnerPages(root,{production=false}={}) {
  const date=value=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
  const dateAndCurrency = `${date(publication.conventions.inception_date)}–${date(d.asOfDate)} · ${e(publication.conventions.return_currency)}`;
  const context = `${dateAndCurrency} · gross of fees, after trading costs · Nasdaq-100 price return · unaudited · Past performance does not predict future returns`;
- const embed = (dark = false) => `<iframe class="signup-embed" title="Subscribe to the monthly letter" src="${R}embed?transparent=1${dark ? '&amp;light=1' : ''}" width="480" height="150" style="border: 0; background: transparent" frameborder="0" scrolling="no" loading="${dark ? 'lazy' : 'eager'}"></iframe>`;
+ const reviewEyebrow = 'The monthly review';
+ const embed = (dark = false) => `<iframe class="signup-embed" title="Subscribe to the monthly review" src="${R}embed?transparent=1${dark ? '&amp;light=1' : ''}" width="480" height="150" style="border: 0; background: transparent" frameborder="0" scrolling="no" loading="${dark ? 'lazy' : 'eager'}"></iframe>`;
  const signup = (title, description) => `<aside class="signup-card">
-   <p class="eyebrow">The monthly letter</p><h2>${title}</h2><p>${description}</p>${embed()}
+   <p class="eyebrow">${reviewEyebrow}</p><h2>${title}</h2><p>${description}</p>${embed()}
  </aside>`;
- const researchLetterTitle = 'Who profits from AI?';
- const researchLetterDescription = 'I look at how cheaper AI shifts profits between companies and how that shapes my investments.';
+ const researchReviewTitle = 'The AI Capital Cycle';
+ const researchReviewDescription = 'Each month I track where capital is flowing, where it’s paying off and what that means for my portfolio.';
  const essays = [
   ['Who Gets Rich When Intelligence Is Free?', 'What becomes worth owning when intelligence stops being scarce.', R+'p/thesis'],
   ['Every Technology Boom Borrows From the Future', 'How the rush to finance a technology changes who profits from it.', R+'p/time-path']
  ];
  const home = renderResearch({
-  signup: signup(researchLetterTitle, researchLetterDescription),
+  signup: signup(researchReviewTitle, researchReviewDescription),
   latestReview: v7.reviews[0], essays, external,
   proof: {
    strategy: pct(d.summary.strategyCumulativePct), benchmark: pct(d.summary.benchmarkCumulativePct),
@@ -92,7 +93,7 @@ export async function renderPartnerPages(root,{production=false}={}) {
    e(holding.name), e(currentAllocation ? sleeveNames[holding.sleeve_id] : v7.sleeves.find(sleeve => sleeve[0] === holding.sleeve_id)[1]),
    pct(Number(holding.weight_pct_nav),false)
   ]));
- const invest=`<section class="wrap invest-hero"><div><p class="eyebrow">AI Capital Cycle Strategy</p><h1>Investing through<br>the AI capital cycle</h1><p class="lead">Railways and the internet changed the economy and followed the same capital cycle: money arrived before the earnings, prices ran ahead and then corrected. The lasting fortunes went to investors who owned the right assets at the right point in the cycle.</p><p class="lead">I expect AI to follow the same path over the coming decade. For public-market investors I think it is a once-in-a-generation opportunity, but not one to buy and wait on. This portfolio follows the cycle month by month.</p></div>${signup('What I own and why', 'How my portfolio performed, what I changed and what I chose to keep.')}</section>
+ const invest=`<section class="wrap invest-hero"><div><p class="eyebrow">AI Capital Cycle Strategy</p><h1>Investing through<br>the AI capital cycle</h1><p class="lead">Railways and the internet changed the economy and followed the same capital cycle: money arrived before the earnings, prices ran ahead and then corrected. The lasting fortunes went to investors who owned the right assets at the right point in the cycle.</p><p class="lead">I expect AI to follow the same path over the coming decade. For public-market investors I think it is a once-in-a-generation opportunity, but not one to buy and wait on. This portfolio follows the cycle month by month.</p></div>${signup('What I own and why', 'How my view of the AI capital cycle shapes what I buy, hold and sell.')}</section>
  <div class="wrap research-strip"><p class="micro">The research behind it</p>${essays.map(([title,summary,url],i)=>`<article><p class="eyebrow">${['Where will the profits go?', 'When does it become an investment?'][i]}</p><h2>${external(url, e(title)+' ↗')}</h2><p>${e(summary)}</p></article>`).join('')}</div>
  <nav class="wrap section-nav" aria-label="Investments sections"><a href="#performance">Performance ↓</a><a href="#portfolio">Portfolio ↓</a><a href="#reviews">Reviews ↓</a></nav>
  <section id="performance" class="wrap invest-section"><div class="section-heading"><h2>Returns and risk</h2><p class="micro">Month-end · ${date(d.asOfDate)} · Unaudited</p></div>${chartViews}<div class="two results"><div><h3>Returns</h3>${returns}</div><div><h3>Risk</h3>${risk}<p>A concentrated portfolio moves more than the index. The reserve provides capital to buy the correction.</p></div></div><p class="micro context">Month-end, ${context}</p></section>
@@ -113,7 +114,7 @@ export async function renderPartnerPages(root,{production=false}={}) {
  const copyrightYear = new Date().getUTCFullYear();
  const footerLine = `<div class="footer-line"><p>© ${copyrightYear} When Intelligence Is Free</p><p class="footer-disclaimer">Not investment advice or an offer</p><a href="#top">Back to top ↑</a></div>`;
  const footer = key => `<footer class="navy editorial-footer" id="subscribe"><div class="wrap"><div class="footer-grid">
-     <section><p class="eyebrow">The monthly letter</p><h2>${researchLetterTitle}</h2><p>${researchLetterDescription}</p>${embed(true)}</section>
+     <section><p class="eyebrow">${reviewEyebrow}</p><h2>${researchReviewTitle}</h2><p>${researchReviewDescription}</p>${embed(true)}</section>
      <nav aria-label="Site"><p class="micro">Site</p>${navLinks(key)}</nav>
      <nav aria-label="Elsewhere"><p class="micro">Elsewhere</p>${external(R,'Substack ↗')}${external(L,'LinkedIn ↗')}</nav>
     </div>${footerLine}</div></footer>`;

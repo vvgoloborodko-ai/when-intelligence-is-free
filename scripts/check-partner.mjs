@@ -41,13 +41,13 @@ for(const route of ['', 'invest/', 'about/']){
  assert.doesNotMatch(html,/Subscribe on Substack|monthly-letter/);
  const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
  assert.equal(footer.replace(' aria-current="page"',''),homeFooter);
- assert.match(footer,/<h2>Who profits from AI\?<\/h2><p>I look at how cheaper AI shifts profits between companies and how that shapes my investments\.<\/p>/);
- const embeds = [...html.matchAll(/<iframe class="signup-embed" title="Subscribe to the monthly letter" src="([^"]+)" width="480" height="150" style="border: 0; background: transparent" frameborder="0" scrolling="no" loading="(eager|lazy)"><\/iframe>/g)];
+ assert.match(footer,/<h2>The AI Capital Cycle<\/h2><p>Each month I track where capital is flowing, where it’s paying off and what that means for my portfolio\.<\/p>/);
+ const embeds = [...html.matchAll(/<iframe class="signup-embed" title="Subscribe to the monthly review" src="([^"]+)" width="480" height="150" style="border: 0; background: transparent" frameborder="0" scrolling="no" loading="(eager|lazy)"><\/iframe>/g)];
  const bright = ['https://read.whenintelligenceisfree.com/embed?transparent=1','eager'];
  const dark = ['https://read.whenintelligenceisfree.com/embed?transparent=1&amp;light=1','lazy'];
  assert.deepEqual(embeds.map(([,src,loading])=>[src,loading]),route==='about/'?[dark]:[bright,dark]);
  if(route==='invest/'){
-  assert.match(html,/<p class="eyebrow">The monthly letter<\/p><h2>What I own and why<\/h2><p>How my portfolio performed, what I changed and what I chose to keep\.<\/p>/);
+  assert.match(html,/<p class="eyebrow">The monthly review<\/p><h2>What I own and why<\/h2><p>How my view of the AI capital cycle shapes what I buy, hold and sell\.<\/p>/);
   const positions=['invest-hero','class="wrap research-strip"','class="wrap section-nav"','id="performance"','id="portfolio"','id="reviews"'].map(marker=>html.indexOf(marker));
   assert.ok(positions.every((p,i)=>p>=0&&(!i||p>positions[i-1])),'Investments sections follow the reading order');
   assert.ok(html.indexOf('Who Gets Rich When Intelligence Is Free?')<html.indexOf('id="performance"'));
@@ -89,7 +89,7 @@ for(const route of ['', 'invest/', 'about/']){
   assert.match(html,/>Book a call ↗<\/a>/);
  }else{
   assert.match(html,/<h1>Who gets rich when intelligence is free\?<\/h1>/);
-  assert.match(html,/<p class="eyebrow">The monthly letter<\/p><h2>Who profits from AI\?<\/h2><p>I look at how cheaper AI shifts profits between companies and how that shapes my investments\.<\/p>/);
+  assert.match(html,/<p class="eyebrow">The monthly review<\/p><h2>The AI Capital Cycle<\/h2><p>Each month I track where capital is flowing, where it’s paying off and what that means for my portfolio\.<\/p>/);
   assert.match(html,/<p class="micro">1 Jan 2025–30 Nov 2026 · USD · Nasdaq-100 price return · Unaudited<\/p>/);
   assert.match(html,/Latest review · November 2026/);
   assert.match(html,/\+71\.5% <small>vs<\/small> \+28\.8%/);
