@@ -73,16 +73,20 @@ for(const route of ['', 'invest/', 'about/']){
   assert.equal(monthlyDesktop,chartAxisLabels(baselineMonthly),'monthly bars and values unchanged; axis labels standardised');
   assert.match(html,/<th scope="row">Last month<\/th><td>−1.3%<\/td><td>−4.6%<\/td>/);
  }else if(route==='about/'){
-  assert.match(html,/<h1>I build and scale digital products<\/h1>/);
-  assert.match(html,/<h2>Selected cases<\/h2>/);
+  assert.match(html,/<h1>I build digital businesses <span>and redesign how they scale<\/span><\/h1>/);
+  assert.deepEqual(ids.filter(id=>['how-i-work','record','now','contact'].includes(id)),['how-i-work','record','now','contact']);
+  assert.match(html,/<h2>Selected decisions<\/h2>/);
   const openCases = [...html.matchAll(/<details class="seat" open>[\s\S]*?<strong>([^<]+)<\/strong>/g)];
-  assert.deepEqual(openCases.map(([,company])=>company),['DEGIRO']);
-  assert.equal((html.match(/<details class="seat">/g)||[]).length,3);
+  assert.deepEqual(openCases.map(([,company])=>company),['DEGIRO','Technoserv Consulting','Woolsocks / APC']);
+  assert.equal((html.match(/<details class="seat">/g)||[]).length,1);
+  assert.match(html,/<details class="seat">\s*<summary>[^]*?<strong>SmartPay<\/strong>/);
   assert.match(html,/assets\/portrait.jpeg/);
   assert.match(html,/href="mailto:&#118;/);
-  assert.match(html,/>Email<\/a>/);
-  assert.match(html,/id="record"/);
-  assert.match(html,/href="\/#system"/);
+  assert.match(html,/>Email <span aria-hidden="true">↗<\/span><\/a>/);
+  assert.match(html,/<h2>An AI-native operation, built like a product<\/h2>/);
+  assert.match(html,/<summary>How the system runs →<\/summary>/);
+  assert.match(html,/href="\/invest\/#performance">The live record →/);
+  assert.doesNotMatch(html,/href="\/#system"/);
   const person=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
   assert.equal(person['@type'],'Person');assert.ok(!('jobTitle' in person));
   assert.ok(!html.includes('Works internationally'));
@@ -93,7 +97,9 @@ for(const route of ['', 'invest/', 'about/']){
   assert.match(html,/<p class="micro">1 Jan 2025–30 Nov 2026 · USD · Nasdaq-100 price return · Unaudited<\/p>/);
   assert.match(html,/Latest review · November 2026/);
   assert.match(html,/\+71\.5% <small>vs<\/small> \+28\.8%/);
-  for(const id of ['thesis','cycle','system'])assert.ok(ids.includes(id));
+  for(const id of ['thesis','cycle','record'])assert.ok(ids.includes(id));
+  assert.ok(!ids.includes('system'));
+  assert.match(html,/<aside class="wrap rail before-this" id="record">\s*<p class="micro">Before this<\/p>\s*<div><p>I’ve spent two decades building digital businesses and redesigning how they scale/);
  }
  assert.ok(!html.includes('—'),'no em dashes in published HTML');
  assert.match(html,/property="og:locale" content="en_GB"/);
@@ -103,7 +109,7 @@ for(const route of ['', 'invest/', 'about/']){
  }
  assert.match(html,/property="og:image:width" content="1200"/);
  assert.match(html,/property="og:image:height" content="630"/);
- assert.ok(!/\b(?:fund|certificate|LeverageAI)\b/i.test(html));
+ assert.doesNotMatch(html.replace('The savings fund a better proposition', ''), /\b(?:fund|certificate|LeverageAI)\b/i);
  assert.match(html,/rel="apple-touch-icon"/);assert.match(html,/rel="icon"/);
 }
 const weights=[13.103518,12.798137,9.020065,1.953474,29.269537,33.855269];

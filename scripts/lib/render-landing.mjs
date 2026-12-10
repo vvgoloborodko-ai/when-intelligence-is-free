@@ -55,7 +55,10 @@ export async function renderPartnerPages(root,{production=false}={}) {
    annual: pct(m.annual(m.s)), context: `${dateAndCurrency} · Nasdaq-100 price return · Unaudited`
   }
  });
- const about = renderAbout({ bookCall: external(CALL,'Book a call ↗'), email: `<a class="email-link" aria-describedby="email-copy-status" href="mailto:&#118;&#108;&#97;&#100;&#64;&#119;&#104;&#101;&#110;&#105;&#110;&#116;&#101;&#108;&#108;&#105;&#103;&#101;&#110;&#99;&#101;&#105;&#115;&#102;&#114;&#101;&#101;&#46;&#99;&#111;&#109;">Email</a>` });
+ const about = renderAbout({
+  bookCall: `<a class="btn" href="${CALL}" target="_blank" rel="noopener">Book a call ↗</a>`,
+  email: `<a class="email-link" aria-describedby="email-copy-status" href="mailto:&#118;&#108;&#97;&#100;&#64;&#119;&#104;&#101;&#110;&#105;&#110;&#116;&#101;&#108;&#108;&#105;&#103;&#101;&#110;&#99;&#101;&#105;&#115;&#102;&#114;&#101;&#101;&#46;&#99;&#111;&#109;">Email <span aria-hidden="true">↗</span></a>`
+ });
  const rowFor=(name,rows,annual=false)=>[name,...['strategyReturnPct','benchmarkReturnPct'].map(key=>pct((annual?m.annual:m.compound)(rows.map(r=>r[key]))))];
  const year=d.currentPeriod.slice(0,4);
  const groups=[['Recent periods',[rowFor('Last month',d.effectivePerformance.slice(-1)),rowFor('Last 3 months',d.effectivePerformance.slice(-3)),rowFor('Year to date',d.effectivePerformance.filter(r=>r.period.startsWith(year))),rowFor('Last 12 months',d.effectivePerformance.slice(-12))]],['Since inception',[rowFor('Cumulative',d.effectivePerformance),rowFor('Annualised',d.effectivePerformance,true)]],['Calendar years',[...new Set(d.effectivePerformance.map(r=>r.period.slice(0,4)))].filter(y=>y<year&&d.effectivePerformance.filter(r=>r.period.startsWith(y)).length===12).map(y=>rowFor(y,d.effectivePerformance.filter(r=>r.period.startsWith(y))))]];
@@ -104,7 +107,7 @@ export async function renderPartnerPages(root,{production=false}={}) {
  const pages = {
   home: {path:'/', label:'Research', title:'When Intelligence Is Free', description:'Research on who captures value when intelligence becomes cheap, the AI capital cycle and the live investment record.', body:home},
   invest: {path:'/invest/', label:'Investments', title:'Investments · When Intelligence Is Free', description:'Investing through the AI capital cycle. Returns, risk, portfolio and monthly reviews.', body:invest},
-  about: {path:'/about/', label:'About', title:'About Vladimir Goloborodko · When Intelligence Is Free', description:'Vladimir Goloborodko builds and scales digital products. Selected cases in fintech, consulting and payments.', body:about}
+  about: {path:'/about/', label:'About', title:'About Vladimir Goloborodko · When Intelligence Is Free', description:'Vladimir Goloborodko builds digital businesses and redesigns how they scale. Product leadership, operating model design and value creation.', body:about}
  };
  const links = Object.entries(pages);
  const navLinks = key => links.map(([route,{path,label}])=>`<a href="${path}"${route===key?' aria-current="page"':''}>${label}</a>`).join('');
