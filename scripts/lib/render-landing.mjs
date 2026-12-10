@@ -56,8 +56,8 @@ export async function renderPartnerPages(root,{production=false}={}) {
   }
  });
  const about = renderAbout({
-  bookCall: `<a class="btn" href="${CALL}" target="_blank" rel="noopener">Book a call ↗</a>`,
-  email: `<a class="email-link" aria-describedby="email-copy-status" href="mailto:&#118;&#108;&#97;&#100;&#64;&#119;&#104;&#101;&#110;&#105;&#110;&#116;&#101;&#108;&#108;&#105;&#103;&#101;&#110;&#99;&#101;&#105;&#115;&#102;&#114;&#101;&#101;&#46;&#99;&#111;&#109;">Email <span aria-hidden="true">↗</span></a>`
+  bookCall: external(CALL,'Book a call ↗'),
+  email: `<a class="email-link" aria-describedby="email-copy-status" href="mailto:&#118;&#108;&#97;&#100;&#64;&#119;&#104;&#101;&#110;&#105;&#110;&#116;&#101;&#108;&#108;&#105;&#103;&#101;&#110;&#99;&#101;&#105;&#115;&#102;&#114;&#101;&#101;&#46;&#99;&#111;&#109;">Email</a>`
  });
  const rowFor=(name,rows,annual=false)=>[name,...['strategyReturnPct','benchmarkReturnPct'].map(key=>pct((annual?m.annual:m.compound)(rows.map(r=>r[key]))))];
  const year=d.currentPeriod.slice(0,4);

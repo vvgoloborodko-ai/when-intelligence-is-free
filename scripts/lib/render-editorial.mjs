@@ -160,7 +160,11 @@ export function renderAbout({ bookCall, email }) {
     <div class="principles">${principles.map(([label, title, body]) => `<article><p class="eyebrow">${label}</p><h3>${title}</h3><p>${escapeHtml(body)}</p></article>`).join('')}</div>`)}
   ${rail('record', '02', 'Record', `<h2>Selected decisions</h2>
     ${cases.map(({ label, title, company, role, situation, action, result, open, stat }) => `<details class="seat"${open ? ' open' : ''}>
-      <summary><span class="eyebrow">${label}</span><h3>${escapeHtml(title)}</h3><p><strong>${company}</strong> · ${escapeHtml(role)}</p>${stat ? `<span class="seat-stat">${stat}</span>` : ''}<span class="toggle" aria-hidden="true"></span></summary>
+      <summary>
+        <div class="seat-heading"><span class="eyebrow">${label}</span><h3>${escapeHtml(title)}</h3><p><strong>${company}</strong> · ${escapeHtml(role)}</p></div>
+        ${stat ? `<span class="seat-stat">${stat}</span>` : ''}
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
       <div class="seat-grid"><div><p class="micro">Situation</p><p>${escapeHtml(situation)}</p></div><div><p class="micro">What I did</p><p>${escapeHtml(action)}</p></div><div><p class="micro">Result</p><p>${result}</p></div></div>
     </details>`).join('')}`)}
   ${rail('now', '03', 'Now', `<p class="eyebrow">When Intelligence Is Free</p>
@@ -172,10 +176,8 @@ export function renderAbout({ bookCall, email }) {
       <summary>How the system runs →</summary>
       <div class="editorial-grid cadence">${cadence.map(([label, body]) => `<article><h3 class="eyebrow">${label}</h3><p>${body}</p></article>`).join('')}</div>
     </details><a href="/invest/#performance">The live record →</a></div>`, 'navy')}
-  ${rail('contact', '04', 'Contact', `<div class="contact-grid">
-    <div><h2>Get in touch</h2>
-      <p class="intro">I am looking for a digital business where AI is changing how it works and a better operating model can carry a bigger business case: a CPO or Head of Product role, or a combined product and operations remit. A permanent role with meaningful equity, so that I share in the value I help create, or an interim product executive mandate. When Intelligence Is Free runs on a fraction of my time, so the role would have my full attention. Based in the Netherlands and open to relocation worldwide.</p>
-    </div>
-    <div class="contact-actions">${bookCall}${email}<p id="email-copy-status" class="copy-status" role="status" aria-live="polite" aria-atomic="true"></p></div>
-  </div>`)}`;
+  ${rail('contact', '04', 'Contact', `<h2>Get in touch</h2>
+    <p class="intro">I am looking for a digital business where AI is changing how it works and a better operating model can carry a bigger business case: a CPO or Head of Product role, or a combined product and operations remit. A permanent role with meaningful equity, so that I share in the value I help create, or an interim product executive mandate. When Intelligence Is Free runs on a fraction of my time, so the role would have my full attention. Based in the Netherlands and open to relocation worldwide.</p>
+    <div class="actions">${bookCall}${email}</div>
+    <p id="email-copy-status" class="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>`)}`;
 }

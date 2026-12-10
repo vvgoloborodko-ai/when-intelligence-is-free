@@ -79,10 +79,10 @@ for(const route of ['', 'invest/', 'about/']){
   const openCases = [...html.matchAll(/<details class="seat" open>[\s\S]*?<strong>([^<]+)<\/strong>/g)];
   assert.deepEqual(openCases.map(([,company])=>company),['DEGIRO','Technoserv Consulting','Woolsocks / APC']);
   assert.equal((html.match(/<details class="seat">/g)||[]).length,1);
-  assert.match(html,/<details class="seat">\s*<summary>[^]*?<strong>SmartPay<\/strong>/);
+  assert.match(html,/<details class="seat">\s*<summary>[^]*?<strong>SmartPay<\/strong>[^]*?<span class="seat-stat">4 pivots<\/span>/);
   assert.match(html,/assets\/portrait.jpeg/);
   assert.match(html,/href="mailto:&#118;/);
-  assert.match(html,/>Email <span aria-hidden="true">↗<\/span><\/a>/);
+  assert.match(html,/<div class="actions"><a href="https:\/\/calendly\.com\/[^"]+"[^>]*>Book a call ↗<\/a><a class="email-link"[^>]*>Email<\/a><\/div>/);
   assert.match(html,/<h2>An AI-native operation, built like a product<\/h2>/);
   assert.match(html,/<summary>How the system runs →<\/summary>/);
   assert.match(html,/href="\/invest\/#performance">The live record →/);

@@ -78,14 +78,13 @@
 .home-hero .eyebrow{color:var(--ink2)}
 .proof .stat span{color:var(--gold)}
 .seat:not([open]) .toggle{background:transparent;color:var(--ink);border:1px solid}
-.seat-stat{display:block;font:600 19px/1.25 var(--serif);margin-bottom:12px}
-#contact .copy-status{margin-bottom:0}
 .research-strip{grid-template-columns:minmax(145px,.4fr) repeat(2,minmax(0,1fr));padding-top:12px;padding-bottom:24px}
 .research-strip h2{font-size:24px;margin-bottom:6px}
 .footer-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(100px,.65fr) minmax(100px,.65fr);gap:42px;padding-bottom:28px}
 .editorial-footer{padding-block:48px 28px}
 .editorial-footer h2{font-size:36px;margin-bottom:12px}
-.editorial-footer .signup-embed{margin-inline:auto}
+.footer-grid>section{width:min(100%,480px)}
+.footer-grid>section>p:not(.eyebrow){text-wrap:balance}
 .editorial-footer nav a{display:block;width:max-content;margin-bottom:10px}
 .footer-line p{margin:0}
 @media(max-width:1100px){
@@ -93,6 +92,10 @@
   .header nav{gap:16px}
   .research-strip{gap:20px}
   .editorial-grid article{padding-inline:13px}
+}
+@media(max-width:980px){
+  .footer-grid{grid-template-columns:1fr 1fr;gap:22px}
+  .footer-grid>section{grid-column:1/-1}
 }
 @media(max-width:760px){
   .brand{flex-basis:280px}
@@ -111,8 +114,6 @@
   #thesis+.rail-section>.rail{padding-top:32px}
   .before-this div{display:block}
   .before-this a{display:inline-block;margin-top:14px}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:22px}
-  .footer-grid section{grid-column:1/-1}
   .footer-line{flex-wrap:wrap;justify-content:flex-start;gap:8px 18px;font-size:13px}
 }
 
@@ -145,11 +146,13 @@
 #record.rail-section{padding-top:0}
 #record.rail-section>.rail{border-top:1px solid var(--rule);padding-top:65px}
 .seat:last-child{border-bottom:1px solid var(--rule)}
+.seat summary{display:grid;grid-template:"heading stat toggle"/minmax(0,1fr) auto auto;align-items:center;padding-right:0}
+.seat-heading{grid-area:heading}
 .seat summary h3{max-width:33ch;margin:8px 0}
 .seat summary p{margin:0;font-size:18px}
-.seat summary .toggle{top:50%;transform:translateY(-50%)}
-.seat-stat{position:absolute;right:68px;top:50%;transform:translateY(-50%);margin:0;font-size:23px}
-.seat summary:has(.seat-stat){padding-right:155px}
+.seat summary .toggle{grid-area:toggle;position:static;margin-left:24px}
+.seat-stat{grid-area:stat;margin-left:24px;font:600 23px/1.25 var(--serif);white-space:nowrap}
+.seat summary:has(.seat-stat) h3{text-wrap:balance}
 .seat-grid p:last-child{margin-bottom:0}
 
 #now .intro{font-size:25px;max-width:940px}
@@ -167,13 +170,8 @@
 .system-details .cadence{margin-top:24px}
 
 #contact>.rail{border-top:0;padding-top:0}
-.contact-grid{grid-template-columns:minmax(0,3fr) minmax(0,1.8fr);gap:clamp(25px,4vw,56px);align-items:start}
-.contact-grid .intro{margin-bottom:0}
-.contact-actions{display:grid;justify-items:start;gap:14px;padding-top:12px}
-.contact-actions .btn{min-height:0;padding-block:11px}
-.contact-actions .email-link{font:14px/1.5 var(--mono);color:var(--ink2)}
-.contact-actions .email-link:hover{color:var(--gold)}
-.contact-actions .copy-status{margin-top:0;overflow-wrap:anywhere}
+#contact .actions{flex-wrap:wrap}
+#contact .copy-status{margin-bottom:0;overflow-wrap:anywhere}
 
 @media(min-width:1101px){
   .home-hero{padding-top:30px}
@@ -199,10 +197,9 @@
   .principles article,.principles article:nth-child(even){border-left:0;padding:24px 0}
   #record.rail-section>.rail{padding-top:42px}
   .seat:first-of-type{margin-top:24px}
-  .seat summary:has(.seat-stat){padding-right:50px}
-  .seat-stat{position:static;transform:none;font-size:18px;margin-top:8px}
+  .seat summary{grid-template:"heading toggle" "stat toggle"/minmax(0,1fr) auto}
+  .seat summary .toggle{margin-left:14px}
+  .seat-stat{margin:8px 0 0;font-size:18px}
   #now .intro{font-size:21px}
   .now-close{font-size:19px}
-  .contact-grid{grid-template-columns:1fr;gap:18px}
-  .contact-actions{padding-top:0}
 }
