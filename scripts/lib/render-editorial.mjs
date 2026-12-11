@@ -13,6 +13,13 @@ const phases = [
   ['Then', 'Diffusion', 'Cheap intelligence reshapes businesses across the economy.']
 ];
 
+const societyOutcomes = [
+  ['Inequality', 'High country income, narrow citizens’ claims.', 'The country can afford a good life that many of its citizens cannot.'],
+  ['Shared security', 'High country income, broad citizens’ claims.', 'Enough to live on, and most people can claim a share.', 'shared-security'],
+  ['Exclusion', 'Low country income, narrow citizens’ claims.', 'With little public support, families live on what they can earn or share.'],
+  ['Decay', 'Low country income, broad citizens’ claims.', 'People have rights, but there is too little income to honour them all.']
+];
+
 const workflow = [
   ['Research', 'Agents gather the evidence on companies and the AI cycle and draft the analysis.'],
   ['Cycle read', 'Every month the system works out again where the AI capital cycle stands.'],
@@ -95,11 +102,11 @@ export function rail(id, number, label, content, className = '') {
 
 export function renderResearch({ signup, latestReview, proof, essays, external }) {
   const [reviewDate, title, summary, url] = latestReview;
-  const essay = (index, label, summary) => {
+  const essay = (index, label, summary = essays[index][1]) => {
     const [title, , url] = essays[index];
     return `<aside class="essay-card">
       <p class="micro">${label}</p>
-      <div><h3>${escapeHtml(title)}</h3><p>${summary}</p></div>
+      <div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(summary)}</p></div>
       ${external(url, 'Read ↗', `Read ${title}`)}
     </aside>`;
   };
@@ -130,6 +137,26 @@ export function renderResearch({ signup, latestReview, proof, essays, external }
     <p class="intro">Every technology boom borrows from the future. Capacity is financed before its returns are proven, so prices overshoot, correct and then the technology spreads. The direction can be right and the price still wrong.</p>
     <div class="editorial-grid phase-grid">${phases.map(([label, name, text], index) => `<article class="${index === 0 ? 'current-phase' : ''}"><p class="micro phase-label">${label}</p><h3>${name}</h3><p>${text}</p></article>`).join('')}</div>
     ${essay(1, 'The cycle essay', 'Why AI can be one of the best technologies of our time and one of the worst investments of its first decade.')}`)}
+  ${rail('society', '03', 'The society', `
+    <p class="eyebrow">Who has a claim on it</p>
+    <h2>What kind of society AI leaves behind</h2>
+    <p class="intro">As AI and robots do more of the work, I expect a smaller share of income to come from wages and a larger share to flow to those who own the assets doing the work. How countries navigate that shift will depend on their values and what their public finances allow.</p>
+    <figure class="outcome-chart" aria-label="Four possible outcomes by country income and citizens’ claims">
+      <div class="outcome-axis-y micro" aria-hidden="true">
+        <span>High</span><span class="outcome-axis-title">Country income</span><span>Low</span>
+      </div>
+      <div class="outcome-grid">
+        ${societyOutcomes.map(([name, position, text, className = '']) => `<article${className ? ` class="${className}"` : ''}>
+          <h3>${name}</h3>
+          <span class="outcome-position">${position}</span>
+          <p>${text}</p>
+        </article>`).join('')}
+      </div>
+      <div class="outcome-axis-x micro" aria-hidden="true">
+        <span>Narrow</span><span class="outcome-axis-title">Citizens’ claims</span><span>Broad</span>
+      </div>
+    </figure>
+    ${essay(2, 'The society essay')}`)}
   <aside class="wrap rail before-this" id="record">
     <p class="micro">Before this</p>
     <div><p>I’ve spent two decades building digital businesses and redesigning how they scale, from building DEGIRO’s first product organisation to refocusing Woolsocks when growth fell short. Today I use the same approach to run an AI-native research and investment practice.</p>
@@ -145,7 +172,7 @@ export function renderAbout({ bookCall, email }) {
     ['AI-native operations', '1 operator', 'Research, portfolio operations, reporting and publication, run with AI agents.']
   ];
   return `<section class="wrap home-hero">
-    <div><p class="eyebrow"><strong>Vladimir Goloborodko</strong> · Head of Product · CPO · Operating model design · Value creation</p>
+    <div><p class="eyebrow"><strong>Vladimir Goloborodko</strong> · Head of Product · CPO · AI-native Product &amp; Operations</p>
     <h1>I build digital businesses <span>and redesign how they scale</span></h1>
     <p class="lead">I look at product and operating decisions as an owner would, by what they add to the value of the business. Over two decades I have taken a 200-person consulting unit from breakeven to about 30% margin and built DEGIRO’s first product organisation as the broker grew into the millions. At Woolsocks I refocused the product when growth came in below plan. Today I run my own research and investment practice on an AI-native operating model I designed.</p>
     <div class="actions"><a class="btn" href="#contact">Get in touch ↓</a><a href="#how-i-work">How I work ↓</a></div></div>

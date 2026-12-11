@@ -74,6 +74,7 @@ for(const route of ['', 'invest/', 'about/']){
   assert.match(html,/<th scope="row">Last month<\/th><td>−1.3%<\/td><td>−4.6%<\/td>/);
  }else if(route==='about/'){
   assert.match(html,/<h1>I build digital businesses <span>and redesign how they scale<\/span><\/h1>/);
+  assert.match(html,/Head of Product · CPO · AI-native Product &amp; Operations<\/p>/);
   assert.deepEqual(ids.filter(id=>['how-i-work','record','now','contact'].includes(id)),['how-i-work','record','now','contact']);
   assert.match(html,/<h2>Selected decisions<\/h2>/);
   const openCases = [...html.matchAll(/<details class="seat" open>[\s\S]*?<strong>([^<]+)<\/strong>/g)];
@@ -97,7 +98,11 @@ for(const route of ['', 'invest/', 'about/']){
   assert.match(html,/<p class="micro">1 Jan 2025–30 Nov 2026 · USD · Nasdaq-100 price return · Unaudited<\/p>/);
   assert.match(html,/Latest review · November 2026/);
   assert.match(html,/\+71\.5% <small>vs<\/small> \+28\.8%/);
-  for(const id of ['thesis','cycle','record'])assert.ok(ids.includes(id));
+  const homeSections=['thesis','cycle','society','record'];
+  assert.deepEqual(ids.filter(id=>homeSections.includes(id)),homeSections);
+  const society=html.match(/<section id="society"[\s\S]*?<\/section>/)[0];
+  assert.deepEqual([...society.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([,heading])=>heading),['Inequality','Shared security','Exclusion','Decay','Who Owns the Machines That Replace You?']);
+  assert.match(society,/<a href="https:\/\/read\.whenintelligenceisfree\.com\/p\/social"[^>]+>Read ↗<\/a>/);
   assert.ok(!ids.includes('system'));
   assert.match(html,/<aside class="wrap rail before-this" id="record">\s*<p class="micro">Before this<\/p>\s*<div><p>I’ve spent two decades building digital businesses and redesigning how they scale/);
  }

@@ -49,7 +49,9 @@ export async function renderPartnerPages(root,{production=false}={}) {
  ];
  const home = renderResearch({
   signup: signup(researchReviewTitle, researchReviewDescription),
-  latestReview: v7.reviews[0], essays, external,
+  latestReview: v7.reviews[0],
+  essays: [...essays, ['Who Owns the Machines That Replace You?', 'How the ownership of AI could reshape income, rights and power, and what keeps a society in shared security.', R+'p/social']],
+  external,
   proof: {
    strategy: pct(d.summary.strategyCumulativePct), benchmark: pct(d.summary.benchmarkCumulativePct),
    annual: pct(m.annual(m.s)), context: `${dateAndCurrency} · Nasdaq-100 price return · Unaudited`
